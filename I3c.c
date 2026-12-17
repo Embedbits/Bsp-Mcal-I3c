@@ -302,7 +302,9 @@ i3c_RequestState_t I3c_Init( const i3c_Config_t * const i3cConfig )
         {
             if( I3C_FUNCTION_INACTIVE == ctx->InitState )
             {
-                *ctx           = (i3c_Context_t){ 0 };
+                *ctx           = (i3c_Context_t){ .Config = { .ClkSrc = I3C_CLK_SRC_I3C1_PCLK1,
+                                                             .SclPin = I3C_SCL_PIN_UNUSED,
+                                                             .SdaPin = I3C_SDA_PIN_UNUSED } };
                 ctx->Config    = *i3cConfig;
                 ctx->I2cClass  = I3C_I2C_SPEED_CNT;
                 ctx->XferState = I3C_XFER_STATE_IDLE;
@@ -469,7 +471,9 @@ i3c_RequestState_t I3c_Get_DefaultConfig( i3c_Config_t * const i3cConfig )
 
     if( I3C_NULL_PTR != i3cConfig )
     {
-        *i3cConfig = (i3c_Config_t){ 0 };
+        *i3cConfig = (i3c_Config_t){ .ClkSrc = I3C_CLK_SRC_I3C1_PCLK1,
+                                     .SclPin = I3C_SCL_PIN_UNUSED,
+                                     .SdaPin = I3C_SDA_PIN_UNUSED };
 
         i3cConfig->PeriphId         = I3C_PERIPH_1;
         i3cConfig->Role             = I3C_ROLE_CONTROLLER;
@@ -2524,7 +2528,9 @@ static void I3cPriv_Release( i3c_Context_t * const ctx, i3c_PeriphId_t periphId 
     (void)Rcc_Set_ResetInactive( rccId );
     (void)Rcc_Set_PeriphInactive( rccId );
 
-    *ctx = (i3c_Context_t){ 0 };
+    *ctx = (i3c_Context_t){ .Config = { .ClkSrc = I3C_CLK_SRC_I3C1_PCLK1,
+                                       .SclPin = I3C_SCL_PIN_UNUSED,
+                                       .SdaPin = I3C_SDA_PIN_UNUSED } };
 }
 
 

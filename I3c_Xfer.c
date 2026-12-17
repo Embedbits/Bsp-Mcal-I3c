@@ -405,7 +405,7 @@ i3c_RequestState_t I3c_Get_XferError( i3c_PeriphId_t periphId, i3c_XferError_t *
  *
  * \param periphId [in]: I3C peripheral ID
  * \param ccc      [in]: Broadcast CCC (bit 7 of the code is clear)
- * \param data     [in]: Defining byte or data bytes of the CCC (NULL if the CCC has none)
+ * \param data     [in]: Defining byte or data bytes of the CCC (I3C_NULL_PTR if the CCC has none)
  * \param dataCnt  [in]: Count of the bytes of the CCC
  * \return I3C_REQUEST_OK when the request is started (the callbacks report the end), I3C_REQUEST_ERROR otherwise
  */
@@ -643,9 +643,9 @@ i3c_RequestState_t I3c_Set_HotJoinInactive( i3c_PeriphId_t periphId )
  *
  * \param periphId [in]: I3C peripheral ID
  * \param device   [in]: Device of the device table
- * \param txData   [in]: Data to be written (NULL for a read)
+ * \param txData   [in]: Data to be written (I3C_NULL_PTR for a read)
  * \param txCnt    [in]: Count of the bytes to be written
- * \param rxData   [in]: Buffer for the data read (NULL for a write)
+ * \param rxData   [in]: Buffer for the data read (I3C_NULL_PTR for a write)
  * \param rxCnt    [in]: Count of the bytes to be read
  * \return I3C_REQUEST_OK when the frame is started, I3C_REQUEST_ERROR otherwise
  */

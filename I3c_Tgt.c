@@ -186,7 +186,7 @@ i3c_RequestState_t I3c_Set_TargetConfig( i3c_PeriphId_t periphId, const i3c_Targ
  * bytes (first byte is the mandatory data byte) when BCR2 is set, none otherwise.
  *
  * \param periphId   [in]: I3C peripheral ID
- * \param payload    [in]: Payload of the in-band interrupt (NULL when it has none)
+ * \param payload    [in]: Payload of the in-band interrupt (I3C_NULL_PTR when it has none)
  * \param payloadCnt [in]: Count of the payload bytes
  * \return I3C_REQUEST_OK when the request is started, I3C_REQUEST_ERROR otherwise
  */

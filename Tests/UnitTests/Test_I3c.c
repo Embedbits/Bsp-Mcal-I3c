@@ -692,7 +692,7 @@ void Ut_I3c_GetModuleVersion_Call_ReturnsMajorOne( void )
  * \brief Verifies that the default configuration rejects a null pointer.
  *
  * \par Expected results
- * I3c_Get_DefaultConfig( NULL ) returns I3C_REQUEST_ERROR.
+ * I3c_Get_DefaultConfig( I3C_NULL_PTR ) returns I3C_REQUEST_ERROR.
  */
 void Ut_I3c_GetDefaultConfig_NullPtr_ReturnsError( void )
 {

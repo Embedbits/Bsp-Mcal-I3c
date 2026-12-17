@@ -72,9 +72,9 @@ static i3c_RequestState_t I3cPriv_Check_Data ( const i3c_Data_t * const txData,
  * \param periphId [in]: I3C peripheral ID
  * \param words    [in]: Control words of the frame
  * \param wordCnt  [in]: Count of the control words (1 or 2)
- * \param txData   [in]: Data to be transmitted (NULL if txCnt is zero)
+ * \param txData   [in]: Data to be transmitted (I3C_NULL_PTR if txCnt is zero)
  * \param txCnt    [in]: Count of the bytes to be transmitted
- * \param rxData   [in]: Buffer for the received data (NULL if rxCnt is zero)
+ * \param rxData   [in]: Buffer for the received data (I3C_NULL_PTR if rxCnt is zero)
  * \param rxCnt    [in]: Count of the bytes to be received
  * \param blocking [in]: The caller waits for the end, no callback is called
  * \return I3C_REQUEST_OK when the frame is started, I3C_REQUEST_ERROR otherwise (no state change)

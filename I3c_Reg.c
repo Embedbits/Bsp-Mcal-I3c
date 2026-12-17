@@ -123,17 +123,16 @@ _Static_assert( ( sizeof( i3c_RegList ) / sizeof( i3c_RegList_t ) ) == I3C_REG_C
                 "I3c_Reg: i3c_RegList has incorrect size." );
 
 /* The clear register and the interrupt enable register use the bit positions of the event register */
-_Static_assert( ( I3C_EVR_FCF_Msk       == I3C_CEVR_CFCF_Msk       ) &&
-                ( I3C_EVR_ERRF_Msk      == I3C_CEVR_CERRF_Msk      ) &&
-                ( I3C_EVR_IBIF_Msk      == I3C_CEVR_CIBIF_Msk      ) &&
-                ( I3C_EVR_HJF_Msk       == I3C_CEVR_CHJF_Msk       ) &&
-                ( I3C_EVR_RXTGTENDF_Msk == I3C_CEVR_CRXTGTENDF_Msk ) &&
-                ( I3C_EVR_DAUPDF_Msk    == I3C_CEVR_CDAUPDF_Msk    ) &&
-                ( I3C_EVR_FCF_Msk       == I3C_IER_FCIE_Msk        ) &&
-                ( I3C_EVR_ERRF_Msk      == I3C_IER_ERRIE_Msk       ) &&
-                ( I3C_EVR_TXFNFF_Msk    == I3C_IER_TXFNFIE_Msk     ) &&
-                ( I3C_EVR_RXFNEF_Msk    == I3C_IER_RXFNEIE_Msk     ),
-                "I3c_Reg: event, clear and interrupt enable registers do not share the bit positions." );
+_Static_assert( I3C_EVR_FCF_Msk       == I3C_CEVR_CFCF_Msk,       "I3c_Reg: position of CFCF differs." );
+_Static_assert( I3C_EVR_ERRF_Msk      == I3C_CEVR_CERRF_Msk,      "I3c_Reg: position of CERRF differs." );
+_Static_assert( I3C_EVR_IBIF_Msk      == I3C_CEVR_CIBIF_Msk,      "I3c_Reg: position of CIBIF differs." );
+_Static_assert( I3C_EVR_HJF_Msk       == I3C_CEVR_CHJF_Msk,       "I3c_Reg: position of CHJF differs." );
+_Static_assert( I3C_EVR_RXTGTENDF_Msk == I3C_CEVR_CRXTGTENDF_Msk, "I3c_Reg: position of CRXTGTENDF differs." );
+_Static_assert( I3C_EVR_DAUPDF_Msk    == I3C_CEVR_CDAUPDF_Msk,    "I3c_Reg: position of CDAUPDF differs." );
+_Static_assert( I3C_EVR_FCF_Msk       == I3C_IER_FCIE_Msk,        "I3c_Reg: position of FCIE differs." );
+_Static_assert( I3C_EVR_ERRF_Msk      == I3C_IER_ERRIE_Msk,       "I3c_Reg: position of ERRIE differs." );
+_Static_assert( I3C_EVR_TXFNFF_Msk    == I3C_IER_TXFNFIE_Msk,     "I3c_Reg: position of TXFNFIE differs." );
+_Static_assert( I3C_EVR_RXFNEF_Msk    == I3C_IER_RXFNEIE_Msk,     "I3c_Reg: position of RXFNEIE differs." );
 
 /* ========================= EXPORTED FUNCTIONS ============================= */
 
@@ -477,7 +476,7 @@ uint8_t I3c_Reg_Get_RxByte( i3c_PeriphId_t instId )
  *
  * \param instId [in]: I3C instance ID
  * \param regId  [in]: I3C register ID
- * \return Pointer to the register, NULL for an invalid instance ID or register ID (the I2C target
+ * \return Pointer to the register, I3C_NULL_PTR for an invalid instance ID or register ID (the I2C target
  *         configuration register exists on I3C1 only)
  */
 static volatile uint32_t * I3cPriv_Get_RegPtr( i3c_PeriphId_t instId, i3c_RegId_t regId )

@@ -52,10 +52,10 @@ static void               I3cPriv_Dma_Error_2_Rx ( gpdma_ErrorMaskId_t errorMask
 /** \brief Gpdma error bit mask that ends the running request. The suspension (GPDMA_ERROR_SUSPENDED) is left out: the
  *         module suspends the channel itself to stop a request (\ref I3cDma_Stop) and the stop polls the suspension
  *         flag, which the Gpdma interrupt handler would clear first and report as an error. */
-#define I3C_DMA_ERROR_MASK                    ( GPDMA_ERROR_TRANSFER      | \
-                                                GPDMA_ERROR_CONFIG_UPDATE | \
-                                                GPDMA_ERROR_CONFIG_ERROR  | \
-                                                GPDMA_ERROR_TRIG_OVERRUN    )
+#define I3C_DMA_ERROR_MASK                    ( (gpdma_ErrorMaskId_t)( (uint32_t)GPDMA_ERROR_TRANSFER      | \
+                                                                       (uint32_t)GPDMA_ERROR_CONFIG_UPDATE | \
+                                                                       (uint32_t)GPDMA_ERROR_CONFIG_ERROR  | \
+                                                                       (uint32_t)GPDMA_ERROR_TRIG_OVERRUN    ) )
 
 /** \brief Burst length of the Gpdma transfers (one byte per request of the I3C peripheral) */
 #define I3C_DMA_BURST_LEN                     ( 1u )
@@ -79,7 +79,7 @@ static const gpdma_PeriphReqId_t i3c_DmaRequestList[ I3C_PERIPH_CNT ][ I3C_DMA_D
 };
 
 /** \brief Error handlers of the Gpdma channels, they differ per instance and direction */
-static gpdma_IsrErrCallback * const i3c_DmaErrorIsrList[ I3C_PERIPH_CNT ][ I3C_DMA_DIR_CNT ] =
+static gpdma_IsrErrCallback_t * const i3c_DmaErrorIsrList[ I3C_PERIPH_CNT ][ I3C_DMA_DIR_CNT ] =
 {
     { I3cPriv_Dma_Error_1_Tx, I3cPriv_Dma_Error_1_Rx }, /**< I3C1 */
 #if defined(I3C2)
